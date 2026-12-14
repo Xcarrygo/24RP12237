@@ -125,6 +125,7 @@ Page not found	Confirm the server is running and open the correct local URL and 
 
 
 When troubleshooting, read the first database or application error in the terminal. Later stack-trace lines often show where the error passed through the application, rather than the original cause.
+
 11. Security and Data Protection
 - Use strong passwords for administrator and supervisor accounts.
 - Keep database credentials and secret keys in .env and do not share them publicly.
