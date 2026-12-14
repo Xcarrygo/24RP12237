@@ -1,0 +1,16 @@
+<%- include('partials/header') %>
+<div class="auth-card">
+  <h2>Welcome back</h2>
+  <p class="sub">Login to manage your final year project.</p>
+  <form method="post" action="/login">
+    <div class="mb-3"><label class="form-label">Login as</label>
+      <select class="form-select" name="role"><option value="student">Student</option><option value="supervisor">Supervisor</option><option value="admin">Program (Admin)</option></select></div>
+    <div class="mb-3"><label class="form-label">Registration number or email</label>
+      <input class="form-control" name="id" required autofocus></div>
+    <div class="mb-4"><label class="form-label">Password</label>
+      <input type="password" class="form-control" name="password" required></div>
+    <button class="btn btn-teal w-100 py-2">Login</button>
+  </form>
+  <p class="auth-foot">New student? <a href="/register">Create an account</a></p>
+</div>
+<%- include('partials/footer') %>

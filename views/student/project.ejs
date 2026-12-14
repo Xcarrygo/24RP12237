@@ -1,0 +1,22 @@
+<%- include('../partials/header') %>
+<%- include('../partials/pagehead', { crumb: 'Final year projects / Details', title: p.ProjectName, sub: 'Project code ' + p.ProjectCode }) %>
+<div class="panel p-4 mb-4">
+  <div class="row g-4">
+    <div class="col-md-4"><div class="kv"><span>Status</span><div><span class="pill <%= p.ProjectStatus %>"><%= p.ProjectStatus %></span></div></div></div>
+    <div class="col-md-4"><div class="kv"><span>Option</span><div><%= p.OptionName %></div></div></div>
+    <div class="col-md-4"><div class="kv"><span>Supervisor</span><div>
+      <% if (supervisors.length) { %><%= supervisors.map(s => s.SupervisorFirstName + ' ' + s.SupervisorLastName).join(', ') %><br><small class="muted"><%= supervisors[0].SupervisorEmail %></small>
+      <% } else { %>Not assigned yet<% } %></div></div></div>
+    <div class="col-12"><div class="kv"><span>Problems</span><p><%= p.ProjectProblems %></p></div></div>
+    <div class="col-12"><div class="kv"><span>Solutions</span><p><%= p.ProjectSolutions %></p></div></div>
+    <div class="col-12"><div class="kv"><span>Abstract</span><p><%= p.ProjectAbstract %></p></div></div>
+    <div class="col-md-6"><div class="kv"><span>Dissertation</span><div>
+      <% if (/^https?:\/\//.test(p.ProjectDissertation || '')) { %><a href="<%= p.ProjectDissertation %>" target="_blank" rel="noopener"><%= p.ProjectDissertation %></a><% } else { %><%= p.ProjectDissertation || '—' %><% } %></div></div></div>
+    <div class="col-md-6"><div class="kv"><span>Source codes</span><div>
+      <% if (/^https?:\/\//.test(p.ProjectSourceCodes || '')) { %><a href="<%= p.ProjectSourceCodes %>" target="_blank" rel="noopener"><%= p.ProjectSourceCodes %></a><% } else { %><%= p.ProjectSourceCodes || '—' %><% } %></div></div></div>
+  </div>
+  <div class="mt-4 d-flex gap-2"><a class="btn btn-soft" href="/student"><i class="bi bi-arrow-left me-2"></i>Back</a>
+    <% if (p.ProjectStatus !== 'Approved') { %><a class="btn btn-brand" href="/student/projects/<%= p.ProjectCode %>/edit"><i class="bi bi-pencil-square me-2"></i>Modify</a><% } %></div>
+</div>
+<% if (supervisors.length) { %><%- include('../partials/chat', { messages, me: 'student', action: '/student/projects/' + p.ProjectCode + '/messages' }) %><% } %>
+<%- include('../partials/footer') %>

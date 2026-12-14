@@ -1,0 +1,12 @@
+<div class="page-head">
+  <div>
+    <div class="crumb"><%= crumb %></div>
+    <h1><%= title %></h1>
+    <p class="sub"><%= sub %></p>
+  </div>
+  <div class="head-actions">
+    <span class="who"><span class="dot"></span><%= user.name %></span>
+    <a class="btn-refresh" href="/logout"><i class="bi bi-box-arrow-right"></i>Logout</a>
+  </div>
+</div>
+<% if (typeof flash !== 'undefined' && flash) { %><div class="alert alert-<%= flash.type === 'ok' ? 'success' : 'danger' %>" role="alert"><%= flash.msg %></div><% } %>

@@ -1,0 +1,34 @@
+<%- include('../partials/header') %>
+<% const n = s => projects.filter(p => p.ProjectStatus === s).length; %>
+<%- include('../partials/pagehead', { crumb: 'Final year projects / My work', title: 'My projects', sub: 'Submit proposals and follow their approval in one place.' }) %>
+<div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-3 mb-4">
+  <%- include('../partials/stat', { label: 'Total projects', value: projects.length, sub: 'All your proposals', icon: 'bi-journal-text', tone: 'navy' }) %>
+  <%- include('../partials/stat', { label: 'Pending', value: n('Pending'), sub: 'Awaiting approval', icon: 'bi-hourglass-split', tone: 'amber' }) %>
+  <%- include('../partials/stat', { label: 'Approved', value: n('Approved'), sub: 'Supervisor assigned', icon: 'bi-check2-circle', tone: 'green' }) %>
+  <%- include('../partials/stat', { label: 'Rejected', value: n('Rejected'), sub: 'Needs changes', icon: 'bi-x-octagon', tone: 'red' }) %>
+</div>
+<div class="panel">
+  <%- include('../partials/dirhead', { title: 'Project directory', sub: 'View · Modify · Delete before approval', icon: 'bi-folder2-open', total: projects.length, tid: 'tbl' }) %>
+  <% if (!projects.length) { %>
+    <div class="empty"><i class="bi bi-inbox"></i><p>You have not submitted a project yet.</p>
+      <a class="btn btn-teal" href="/student/search">Search first</a> <a class="btn btn-soft" href="/student/projects/new">Submit proposal</a></div>
+  <% } else { %>
+  <div class="table-responsive"><table class="table table-hover dir-table" id="tbl">
+    <thead><tr><th>Project code</th><th>Project</th><th>Submitted</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
+    <tbody>
+    <% projects.forEach(p => { %><tr>
+      <td class="code"><%= p.ProjectCode %></td>
+      <td><div class="who-cell"><span class="av"><%= p.ProjectName.charAt(0).toUpperCase() %></span><div><div class="nm"><%= p.ProjectName %></div><div class="sm"><%= p.OptionName %></div></div></div></td>
+      <td class="muted"><i class="bi bi-clock me-1"></i><%= new Date(p.CreatedAt).toLocaleDateString() %></td>
+      <td><span class="pill <%= p.ProjectStatus %>"><%= p.ProjectStatus %></span></td>
+      <td><div class="acts">
+        <a class="icon-btn view" href="/student/projects/<%= p.ProjectCode %>" title="View"><i class="bi bi-eye"></i></a>
+        <% if (p.ProjectStatus !== 'Approved') { %>
+          <a class="icon-btn edit" href="/student/projects/<%= p.ProjectCode %>/edit" title="Modify"><i class="bi bi-pencil-square"></i></a>
+          <form method="post" action="/student/projects/<%= p.ProjectCode %>/delete" onsubmit="return confirm('Delete this project?')"><button class="icon-btn del" title="Delete"><i class="bi bi-trash3"></i></button></form>
+        <% } %>
+      </div></td></tr><% }) %>
+    </tbody></table></div>
+  <% } %>
+</div>
+<%- include('../partials/footer') %>

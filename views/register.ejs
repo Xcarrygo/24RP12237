@@ -1,0 +1,20 @@
+<%- include('partials/header') %>
+<div class="auth-card">
+  <h2>Create student account</h2>
+  <p class="sub">Create an account using your registration details. You can log in after your account has been created.</p>
+  <form method="post" action="/register">
+    <div class="row g-3">
+      <div class="col-md-7"><label class="form-label">Registration number</label><input class="form-control" name="regNumber" value="<%= f.regNumber||'' %>" autocomplete="off" required></div>
+      <div class="col-md-5"><label class="form-label">Gender</label><select class="form-select" name="gender" required><option value="">Choose gender</option><option value="Male" <%= f.gender==='Male'?'selected':'' %>>Male</option><option value="Female" <%= f.gender==='Female'?'selected':'' %>>Female</option></select></div>
+      <div class="col-md-6"><label class="form-label">First name</label><input class="form-control" name="firstName" value="<%= f.firstName||'' %>" required></div>
+      <div class="col-md-6"><label class="form-label">Last name</label><input class="form-control" name="lastName" value="<%= f.lastName||'' %>" required></div>
+      <div class="col-md-7"><label class="form-label">Email address</label><input type="email" class="form-control" name="email" value="<%= f.email||'' %>" autocomplete="email" required></div>
+      <div class="col-md-5"><label class="form-label">Phone number</label><input class="form-control" name="phone" value="<%= f.phone||'' %>" autocomplete="tel" required></div>
+      <div class="col-md-6"><label class="form-label">Password</label><input type="password" class="form-control" name="password" minlength="8" autocomplete="new-password" required></div>
+      <div class="col-md-6"><label class="form-label">Confirm password</label><input type="password" class="form-control" name="confirm" minlength="8" autocomplete="new-password" required></div>
+    </div>
+    <button class="btn btn-teal w-100 py-2 mt-4">Create account</button>
+  </form>
+  <p class="auth-foot">Already registered? <a href="/login">Login</a></p>
+</div>
+<%- include('partials/footer') %>

@@ -1,0 +1,18 @@
+<%- include('../partials/header') %>
+<%- include('../partials/pagehead', { crumb: 'Supervision / Project details', title: p.ProjectName, sub: 'Project code ' + p.ProjectCode }) %>
+<div class="panel p-4 mb-4">
+  <div class="row g-4">
+    <div class="col-md-4"><div class="kv"><span>Student</span><div><%= p.StudentFirstName %> <%= p.StudentLastName %><br><small class="muted"><%= p.StudentRegNumber %></small></div></div></div>
+    <div class="col-md-4"><div class="kv"><span>Student contact</span><div><%= p.StudentEmail %><br><small class="muted"><%= p.StudentPhoneNumber || '—' %></small></div></div></div>
+    <div class="col-md-4"><div class="kv"><span>Option</span><div><%= p.OptionName %></div></div></div>
+    <div class="col-md-4"><div class="kv"><span>Status</span><div><span class="pill <%= p.ProjectStatus %>"><%= p.ProjectStatus %></span></div></div></div>
+    <div class="col-12"><div class="kv"><span>Problems</span><p><%= p.ProjectProblems %></p></div></div>
+    <div class="col-12"><div class="kv"><span>Solutions</span><p><%= p.ProjectSolutions %></p></div></div>
+    <div class="col-12"><div class="kv"><span>Abstract</span><p><%= p.ProjectAbstract %></p></div></div>
+    <div class="col-md-6"><div class="kv"><span>Dissertation</span><div><%= p.ProjectDissertation || '—' %></div></div></div>
+    <div class="col-md-6"><div class="kv"><span>Source codes</span><div><%= p.ProjectSourceCodes || '—' %></div></div></div>
+  </div>
+  <a href="/supervisor" class="btn btn-soft mt-4"><i class="bi bi-arrow-left me-2"></i>Back to projects</a>
+</div>
+<%- include('../partials/chat', { messages, me: 'supervisor', action: '/supervisor/projects/' + p.ProjectCode + '/messages' }) %>
+<%- include('../partials/footer') %>

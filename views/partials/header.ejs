@@ -1,0 +1,51 @@
+<%
+const cpRaw = (typeof currentPath !== 'undefined' && currentPath) ? currentPath : '/';
+const cp = cpRaw.replace(/\/+$/, '') || '/';
+const NAV = {
+  student: [
+    { href: '/student', icon: 'bi-grid-1x2-fill', text: 'My projects', on: cp === '/student' || /^\/student\/projects\/(?!new)/.test(cp) },
+    { href: '/student/search', icon: 'bi-search', text: 'Search projects', on: cp === '/student/search' },
+    { href: '/student/projects/new', icon: 'bi-plus-square-fill', text: 'Submit proposal', on: cp === '/student/projects/new' }
+  ],
+  admin: [
+    { href: '/admin', icon: 'bi-inboxes-fill', text: 'Proposals', on: cp === '/admin' },
+    { href: '/admin/projects', icon: 'bi-folder2-open', text: 'All projects', on: cp === '/admin/projects' },
+    { href: '/admin/students', icon: 'bi-people-fill', text: 'Students', on: cp === '/admin/students' },
+    { href: '/admin/supervisors', icon: 'bi-person-badge-fill', text: 'Supervisors', on: cp === '/admin/supervisors' },
+  ],
+  supervisor: [
+    { href: '/supervisor', icon: 'bi-chat-square-text-fill', text: 'Assigned projects', on: cp === '/supervisor' }
+  ]
+};
+const NOTE = {
+  student: ['Project management', 'Search finished projects, submit your proposal and talk to your supervisor.'],
+  admin: ['Program control', 'Review proposals, manage students and assign supervisors.'],
+  supervisor: ['Supervision', 'Follow your assigned project and guide the student.']
+};
+const links = user ? (NAV[user.role] || []) : [];
+const note = user ? (NOTE[user.role] || NOTE.student) : null;
+%><!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RP/FYP Portal</title>
+<link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="/vendor/icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="/style.css"></head>
+<body class="<%= user ? 'app' : 'auth' %>">
+<% if (user) { %>
+<aside class="side">
+  <div class="side-brand"><span class="logo"><i class="bi bi-mortarboard-fill"></i></span>
+    <div><div class="name">FYP Portal</div><div class="tag">RP Musanze</div></div></div>
+  <div class="side-label">Workspace</div>
+  <nav class="side-nav">
+    <% links.forEach(l => { %><a href="<%= l.href %>" class="<%= l.on ? 'on' : '' %>"><i class="bi <%= l.icon %>"></i><span><%= l.text %></span></a><% }) %>
+  </nav>
+  <div class="side-note"><i class="bi bi-shield-check"></i><b><%= note[0] %></b><p><%= note[1] %></p></div>
+</aside>
+<div class="shell"><main class="content">
+<% } else { %>
+<main class="auth-wrap">
+  <div class="auth-brand"><span class="logo"><i class="bi bi-mortarboard-fill"></i></span>
+    <div><div class="name">FYP Portal</div><div class="tag">RP Musanze · Final year projects</div></div></div>
+  <% if (typeof flash !== 'undefined' && flash) { %><div class="alert alert-<%= flash.type === 'ok' ? 'success' : 'danger' %> auth-alert" role="alert"><%= flash.msg %></div><% } %>
+<% } %>

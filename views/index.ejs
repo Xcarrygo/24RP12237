@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RP/FYP Portal · Final year projects at RP Musanze</title>
+<link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="/vendor/icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/landing.css">
+<style>
+
+</style>
+</head>
+
+<body class="landing">
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="top">
+      <a class="brand" href="/"><span class="logo"><i class="bi bi-mortarboard-fill"></i></span>
+        <span><span class="name">FYP Portal</span><span class="tag">RP Musanze</span></span></a>
+      <div class="top-links"><a href="/login" class="lnk">Login</a><a href="/register" class="btn btn-teal">Create account</a></div>
+    </nav>
+
+    <div class="row align-items-center g-5 hero-body">
+      <div class="col-lg-7">
+        <div class="crumb">Rwanda Polytechnic · Musanze College</div>
+        <h1>From project idea to an approved final year project.</h1>
+        <p class="lead-text">Search what has already been built, submit your proposal, and work with your supervisor, all in one place. No more repeated projects.</p>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <a href="/register" class="btn btn-teal btn-lg">Create student account</a>
+          <a href="/login" class="btn btn-ghost btn-lg">Login</a>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="tracker">
+          <div class="tracker-head"><span class="dir-ic"><i class="bi bi-folder2-open"></i></span>
+            <div><div class="dir-title">Smart Parking System</div><div class="dir-sub">Information Technology</div></div>
+            <span class="pill Approved ms-auto">Approved</span></div>
+          <ul class="tracker-list">
+            <li class="done"><i class="bi bi-check-circle-fill"></i><span>Searched existing projects<small>No similar project found</small></span></li>
+            <li class="done"><i class="bi bi-check-circle-fill"></i><span>Proposal submitted<small>Sent to the Program</small></span></li>
+            <li class="done"><i class="bi bi-check-circle-fill"></i><span>Supervisor assigned<small>Approved by the Program</small></span></li>
+            <li><i class="bi bi-chat-dots"></i><span>Discussion with supervisor<small>Share chapters and feedback</small></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="strip">
+  <div class="wrap row g-3 text-center">
+    <div class="col-4"><div class="num"><%= stats.projects %></div><div class="cap">Approved projects</div></div>
+    <div class="col-4"><div class="num"><%= stats.students %></div><div class="cap">Students registered</div></div>
+    <div class="col-4"><div class="num"><%= stats.supervisors %></div><div class="cap">Supervisors</div></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="block-sub">Four steps from registration to supervised work.</p>
+    <div class="row g-3 row-cols-1 row-cols-md-2 row-cols-xl-4">
+      <div class="col"><div class="step"><span class="n">1</span><h3>Create your account</h3><p>Register with your registration number, email and phone, then log in with your registration number.</p></div></div>
+      <div class="col"><div class="step"><span class="n">2</span><h3>Search finished projects</h3><p>Look for your idea among approved projects before you commit, so nothing is cloned.</p></div></div>
+      <div class="col"><div class="step"><span class="n">3</span><h3>Submit your proposal</h3><p>Describe the problem, your solution and the abstract. Modify or delete it until it is approved.</p></div></div>
+      <div class="col"><div class="step"><span class="n">4</span><h3>Work with your supervisor</h3><p>Once approved, the Program assigns a supervisor and you talk directly inside the portal.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt">
+  <div class="wrap">
+    <h2>Built for three roles</h2>
+    <p class="block-sub">Everyone logs in from the same page and lands on their own workspace.</p>
+    <div class="row g-3 row-cols-1 row-cols-md-3">
+      <div class="col"><div class="role"><span class="stat-ic green"><i class="bi bi-mortarboard"></i></span><h3>Student</h3>
+        <ul><li>Search projects already done</li><li>Submit and manage proposals</li><li>Chat with the supervisor</li></ul></div></div>
+      <div class="col"><div class="role"><span class="stat-ic blue"><i class="bi bi-clipboard-check"></i></span><h3>Program</h3>
+        <ul><li>Approve or reject proposals</li><li>Assign supervisors</li><li>See all students and projects</li></ul></div></div>
+      <div class="col"><div class="role"><span class="stat-ic amber"><i class="bi bi-person-badge"></i></span><h3>Supervisor</h3>
+        <ul><li>See the assigned project</li><li>Read the student's abstract and links</li><li>Give feedback in the chat</li></ul></div></div>
+    </div>
+    <div class="cta"><div><h3>Ready to start?</h3><p>Use your registration number to create your account.</p></div>
+      <div class="d-flex gap-2 flex-wrap"><a href="/register" class="btn btn-teal">Create account</a><a href="/login" class="btn btn-brand">Login</a></div></div>
+  </div>
+</section>
+
+<footer class="foot"><div class="wrap">RP Musanze College · Final Year Project Portal</div></footer>
+<script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body></html>

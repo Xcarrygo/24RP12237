@@ -1,0 +1,63 @@
+<%- include('../partials/header') %>
+<% const n = status => projects.filter(p => p.ProjectStatus === status).length; %>
+<%- include('../partials/pagehead', { crumb: 'Program / Proposals', title: 'Project proposals', sub: 'Approve proposals, assign or reassign supervisors and manage records.' }) %>
+<div class="row row-cols-1 row-cols-sm-2 row-cols-xl-5 g-3 mb-4">
+  <%- include('../partials/stat', { label: 'Total proposals', value: projects.length, sub: 'All records retrieved', icon: 'bi-journal-text', tone: 'navy' }) %>
+  <%- include('../partials/stat', { label: 'Pending', value: n('Pending'), sub: 'Awaiting decision', icon: 'bi-hourglass-split', tone: 'amber' }) %>
+  <%- include('../partials/stat', { label: 'Approved', value: n('Approved'), sub: 'Supervisor assigned', icon: 'bi-check2-circle', tone: 'green' }) %>
+  <%- include('../partials/stat', { label: 'Rejected', value: n('Rejected'), sub: 'No supervisor assigned', icon: 'bi-x-octagon', tone: 'red' }) %>
+  <%- include('../partials/stat', { label: 'Supervisors', value: supervisors.length, sub: 'Registered', icon: 'bi-person-badge', tone: 'blue' }) %>
+</div>
+<div class="panel">
+  <%- include('../partials/dirhead', { title: 'Proposal directory', sub: 'Approve · Assign · Reassign · Reject · Delete', icon: 'bi-inboxes', total: projects.length, tid: 'tbl' }) %>
+  <% if (!projects.length) { %>
+    <div class="empty"><i class="bi bi-inbox"></i><p>No proposal has been submitted yet.</p></div>
+  <% } else { %>
+    <div class="table-responsive"><table class="table table-hover dir-table" id="tbl">
+      <thead><tr><th>Project</th><th>Student</th><th>Status</th><th>Supervisor</th><th class="text-end">Actions</th></tr></thead>
+      <tbody>
+      <% projects.forEach(p => { %><tr>
+        <td><div class="who-cell"><span class="av"><%= p.ProjectName.charAt(0).toUpperCase() %></span><div><div class="nm"><%= p.ProjectName %></div><div class="sm"><%= p.OptionName %> · <%= p.ProjectCode %></div></div></div></td>
+        <td><div class="nm"><%= p.StudentName %></div><div class="sm"><%= p.StudentRegNumber %></div></td>
+        <td><span class="pill <%= p.ProjectStatus %>"><%= p.ProjectStatus %></span></td>
+        <td class="muted"><%= p.SupervisorName || '—' %></td>
+        <td><div class="acts flex-wrap">
+          <% if (p.ProjectStatus !== 'Rejected' && supervisors.length) { %>
+            <form method="post" action="/admin/projects/<%= p.ProjectCode %>/approve" class="d-flex gap-2">
+              <select name="supervisorEmail" class="form-select form-select-sm sup-sel" required aria-label="Assign supervisor">
+                <option value=""> <%= p.SupervisorEmail ? 'Change supervisor' : 'Assign supervisor' %> </option>
+                <% supervisors.forEach(s => { %><option value="<%= s.SupervisorEmail %>" <%= p.SupervisorEmail===s.SupervisorEmail?'selected':'' %>><%= s.SupervisorFirstName %> <%= s.SupervisorLastName %></option><% }) %>
+              </select>
+              <button class="icon-btn ok" title="Approve or save supervisor assignment"><i class="bi bi-check2"></i></button>
+            </form>
+          <% } else if (p.ProjectStatus === 'Rejected' && supervisors.length) { %>
+            <form method="post" action="/admin/projects/<%= p.ProjectCode %>/approve" class="d-flex gap-2">
+              <select name="supervisorEmail" class="form-select form-select-sm sup-sel" required aria-label="Reopen and assign supervisor">
+                <option value="">Reopen and assign</option>
+                <% supervisors.forEach(s => { %><option value="<%= s.SupervisorEmail %>"><%= s.SupervisorFirstName %> <%= s.SupervisorLastName %></option><% }) %>
+              </select>
+              <button class="icon-btn ok" title="Reopen, approve and assign"><i class="bi bi-arrow-counterclockwise"></i></button>
+            </form>
+          <% } %>
+          <% if (p.ProjectStatus !== 'Rejected') { %>
+            <form method="post" action="/admin/projects/<%= p.ProjectCode %>/reject" onsubmit="return confirm('Reject this proposal and clear its supervisor assignment?')"><button class="icon-btn warn" title="Reject"><i class="bi bi-x-lg"></i></button></form>
+          <% } %>
+          <form method="post" action="/admin/projects/<%= p.ProjectCode %>/delete" onsubmit="return confirm('Delete this project permanently?')"><button class="icon-btn del" title="Delete"><i class="bi bi-trash3"></i></button></form>
+        </div></td>
+      </tr><% }) %>
+      </tbody>
+    </table></div>
+  <% } %>
+</div>
+<div class="panel p-4">
+  <div class="d-flex align-items-center gap-3 mb-3"><span class="dir-ic"><i class="bi bi-person-plus"></i></span>
+    <div><div class="dir-title">Add supervisor</div><div class="dir-sub">The supervisor logs in using this email and password. Password must be at least 8 characters.</div></div></div>
+  <form method="post" action="/admin/supervisors"><div class="row g-3">
+    <div class="col-md-3"><label class="form-label">First name</label><input class="form-control" name="firstName" required></div>
+    <div class="col-md-3"><label class="form-label">Last name</label><input class="form-control" name="lastName" required></div>
+    <div class="col-md-3"><label class="form-label">Email</label><input type="email" class="form-control" name="email" required></div>
+    <div class="col-md-3"><label class="form-label">Phone</label><input class="form-control" name="phone"></div>
+    <div class="col-md-3"><label class="form-label">Password</label><input type="password" class="form-control" name="password" minlength="8" required></div>
+  </div><button class="btn btn-teal mt-3 px-4">Add supervisor</button></form>
+</div>
+<%- include('../partials/footer') %>

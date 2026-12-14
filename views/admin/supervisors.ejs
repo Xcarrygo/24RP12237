@@ -1,0 +1,25 @@
+<%- include('../partials/header') %>
+<% const assigned = supervisors.filter(s => Number(s.ProjectCount) > 0).length; %>
+<%- include('../partials/pagehead', { crumb: 'Program / Supervisors', title: 'Supervisors', sub: 'View each supervisor and all projects assigned to them.' }) %>
+<div class="row row-cols-1 row-cols-sm-3 g-3 mb-4">
+  <%- include('../partials/stat', { label: 'Supervisors', value: supervisors.length, sub: 'All accounts', icon: 'bi-person-badge', tone: 'navy' }) %>
+  <%- include('../partials/stat', { label: 'Assigned', value: assigned, sub: 'Supervising one or more projects', icon: 'bi-link-45deg', tone: 'green' }) %>
+  <%- include('../partials/stat', { label: 'Available', value: supervisors.length - assigned, sub: 'No current assignments', icon: 'bi-person-check', tone: 'blue' }) %>
+</div>
+<div class="panel">
+  <%- include('../partials/dirhead', { title: 'Supervisor directory', sub: 'A supervisor may supervise multiple students and projects.', icon: 'bi-person-badge', total: supervisors.length, tid: 'tbl' }) %>
+  <% if (!supervisors.length) { %><div class="empty"><i class="bi bi-inbox"></i><p>No supervisor yet.</p><a class="btn btn-teal" href="/admin">Add a supervisor</a></div>
+  <% } else { %>
+  <div class="table-responsive"><table class="table table-hover dir-table" id="tbl">
+    <thead><tr><th>Supervisor</th><th>Phone</th><th>Project count</th><th>Assigned projects</th><th>Status</th></tr></thead><tbody>
+    <% supervisors.forEach(s => { %><tr>
+      <td><div class="who-cell"><span class="av"><%= s.SupervisorFirstName.charAt(0).toUpperCase() %></span><div><div class="nm"><%= s.SupervisorFirstName %> <%= s.SupervisorLastName %></div><div class="sm"><%= s.SupervisorEmail %></div></div></div></td>
+      <td class="muted"><%= s.SupervisorPhoneNumber || '—' %></td>
+      <td><span class="count-chip"><%= s.ProjectCount %></span></td>
+      <td class="muted"><%= s.ProjectNames || 'No project assigned' %></td>
+      <td><span class="pill <%= Number(s.ProjectCount) > 0 ? 'Approved' : 'Available' %>"><%= Number(s.ProjectCount) > 0 ? 'Assigned' : 'Available' %></span></td>
+    </tr><% }) %>
+    </tbody></table></div>
+  <% } %>
+</div>
+<%- include('../partials/footer') %>

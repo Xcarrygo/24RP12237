@@ -1,0 +1,11 @@
+<div class="dir-head">
+  <div class="d-flex align-items-center gap-3">
+    <span class="dir-ic"><i class="bi <%= icon %>"></i></span>
+    <div><div class="dir-title"><%= title %></div><div class="dir-sub"><%= sub %></div></div>
+  </div>
+  <form class="d-flex align-items-center gap-2" onsubmit="return false">
+    <span class="count-pill" data-count="<%= tid %>"><%= total %> shown / <%= total %> total</span>
+    <input type="search" class="form-control search-in" placeholder="Search this list" data-search="<%= tid %>" aria-label="Search this list">
+    <button class="btn-search" type="submit" aria-label="Search"><i class="bi bi-search"></i></button>
+  </form>
+</div>

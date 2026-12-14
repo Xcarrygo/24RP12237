@@ -1,0 +1,25 @@
+<%- include('../partials/header') %>
+<%- include('../partials/pagehead', { crumb: 'Final year projects / Search', title: 'Search projects', sub: 'Check whether your idea has already been developed before you submit.' }) %>
+<div class="panel p-4 mb-4">
+  <form method="get" action="/student/search" class="d-flex gap-2">
+    <input class="form-control" name="q" value="<%= q %>" placeholder="Keyword in project name, problem or abstract" required>
+    <button class="btn btn-brand px-4"><i class="bi bi-search me-2"></i>Search</button>
+  </form>
+</div>
+<% if (q) { %>
+<div class="panel">
+  <div class="dir-head"><div class="d-flex align-items-center gap-3"><span class="dir-ic"><i class="bi bi-journal-check"></i></span>
+    <div><div class="dir-title">Results for “<%= q %>”</div><div class="dir-sub">Approved projects only</div></div></div>
+    <span class="count-pill"><%= results.length %> found</span></div>
+  <% if (!results.length) { %>
+    <div class="empty"><i class="bi bi-emoji-smile"></i><p>No similar approved project found. You can go ahead with your proposal.</p>
+      <a class="btn btn-teal" href="/student/projects/new">Submit proposal</a></div>
+  <% } else { %>
+    <% results.forEach(p => { %><div class="result">
+      <div class="who-cell"><span class="av"><%= p.ProjectName.charAt(0).toUpperCase() %></span>
+      <div><div class="nm"><%= p.ProjectName %></div><div class="sm"><%= p.OptionName %></div></div></div>
+      <p><%= p.ProjectAbstract %></p></div><% }) %>
+  <% } %>
+</div>
+<% } %>
+<%- include('../partials/footer') %>

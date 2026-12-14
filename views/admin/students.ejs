@@ -1,0 +1,21 @@
+<%- include('../partials/header') %>
+<% const withP = students.filter(s => s.ProjectCount > 0).length; %>
+<%- include('../partials/pagehead', { crumb: 'Program / Students', title: 'Students', sub: 'Every student registered in the system.' }) %>
+<div class="row row-cols-1 row-cols-sm-3 g-3 mb-4">
+  <%- include('../partials/stat', { label: 'Registered students', value: students.length, sub: 'All accounts', icon: 'bi-people', tone: 'navy' }) %>
+  <%- include('../partials/stat', { label: 'With a project', value: withP, sub: 'Submitted at least one', icon: 'bi-journal-check', tone: 'green' }) %>
+  <%- include('../partials/stat', { label: 'No project yet', value: students.length - withP, sub: 'Still to submit', icon: 'bi-hourglass-split', tone: 'amber' }) %>
+</div>
+<div class="panel">
+  <%- include('../partials/dirhead', { title: 'Student directory', sub: 'Read-only list', icon: 'bi-people', total: students.length, tid: 'tbl' }) %>
+  <% if (!students.length) { %><div class="empty"><i class="bi bi-inbox"></i><p>No student has registered yet.</p></div>
+  <% } else { %>
+  <div class="table-responsive"><table class="table table-hover dir-table" id="tbl">
+    <thead><tr><th>Reg. number</th><th>Student</th><th>Gender</th><th>Phone</th><th>Projects</th></tr></thead><tbody>
+    <% students.forEach(s => { %><tr><td class="code"><%= s.StudentRegNumber %></td>
+      <td><div class="who-cell"><span class="av"><%= s.StudentFirstName.charAt(0).toUpperCase() %></span><div><div class="nm"><%= s.StudentFirstName %> <%= s.StudentLastName %></div><div class="sm"><%= s.StudentEmail %></div></div></div></td>
+      <td class="muted"><%= s.StudentGender %></td><td class="muted"><%= s.StudentPhoneNumber %></td><td><span class="count-chip"><%= s.ProjectCount %></span></td></tr><% }) %>
+    </tbody></table></div>
+  <% } %>
+</div>
+<%- include('../partials/footer') %>

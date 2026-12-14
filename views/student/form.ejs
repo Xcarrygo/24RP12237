@@ -1,0 +1,21 @@
+<%- include('../partials/header') %>
+<%- include('../partials/pagehead', { crumb: 'Final year projects / Proposal', title: title, sub: 'Fields marked * are required. You can modify the proposal until it is approved.' }) %>
+<div class="panel p-4">
+  <form method="post" action="<%= action %>">
+    <div class="row g-3">
+      <div class="col-md-7"><label class="form-label">Project name *</label><input class="form-control" name="name" value="<%= p.ProjectName||'' %>" required></div>
+      <div class="col-md-5"><label class="form-label">Department and option *</label>
+        <select class="form-select" name="optionCode" required><option value="">Choose option</option>
+        <% const groups = {}; options.forEach(o => (groups[o.DepartmentName] = groups[o.DepartmentName] || []).push(o)); %>
+        <% Object.keys(groups).forEach(d => { %><optgroup label="<%= d %>"><% groups[d].forEach(o => { %><option value="<%= o.OptionCode %>" <%= p.OptionCode===o.OptionCode?'selected':'' %>><%= o.OptionName %></option><% }) %></optgroup><% }) %>
+        </select></div>
+      <div class="col-md-6"><label class="form-label">Problems *</label><textarea class="form-control" name="problems" rows="4" required><%= p.ProjectProblems||'' %></textarea></div>
+      <div class="col-md-6"><label class="form-label">Solutions *</label><textarea class="form-control" name="solutions" rows="4" required><%= p.ProjectSolutions||'' %></textarea></div>
+      <div class="col-12"><label class="form-label">Abstract *</label><textarea class="form-control" name="abstract" rows="5" required><%= p.ProjectAbstract||'' %></textarea></div>
+      <div class="col-md-6"><label class="form-label">Dissertation (link or file path)</label><input class="form-control" name="dissertation" value="<%= p.ProjectDissertation||'' %>"></div>
+      <div class="col-md-6"><label class="form-label">Source codes (link or file path)</label><input class="form-control" name="sourceCodes" value="<%= p.ProjectSourceCodes||'' %>"></div>
+    </div>
+    <div class="mt-4 d-flex gap-2"><button class="btn btn-teal px-4">Save project</button><a class="btn btn-soft" href="/student">Cancel</a></div>
+  </form>
+</div>
+<%- include('../partials/footer') %>
