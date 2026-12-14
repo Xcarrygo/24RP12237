@@ -1,124 +1,138 @@
-# RP/FYP Portal — corrected project
+Final Year Project (FYP) Management System
 
-A Node.js, Express, EJS and MySQL portal for students, supervisors and the Program administrator.
+A web-based system for managing final-year student projects. It provides separate working areas for students, supervisors, and administrators, helping users manage project submissions, supervisor assignments, approvals, and project communication in one place.
 
-## Important changes in this version
+Project: Final Year Project (FYP) Management System
 
-- One supervisor can supervise many projects and students. The supervisor relationship is stored on `Project.SupervisorEmail`.
-- Project approval and supervisor assignment happen in one MySQL transaction. The project and supervisor must both exist.
-- Rejecting a project clears its supervisor assignment.
-- The old `Option.StudentRegNumber` relationship is removed. Students select an option on their own project record.
-- Project codes use cryptographically random values instead of timestamps.
-- Student self-registration is open: students enter their registration number, name, gender, email, phone number and password. There is no official-student-list check and no email OTP.
-- Duplicate registration numbers, email addresses and phone numbers are rejected by database uniqueness constraints.
-- Async route errors are forwarded to a central Express error handler.
-- Login regenerates the session ID, and session cookies use HTTP-only and SameSite settings.
-- Project conversations remain separated by `ProjectCode` and are only accessible to the student who owns the project and the supervisor assigned to it.
+Backend: Node.js and Express.js
 
-## Requirements
+Templates: EJS
 
-- Node.js 18 or newer
-- MySQL 8.0+ (or a compatible MySQL/MariaDB version supporting InnoDB and foreign keys)
-- npm
+Database: MySQL / MariaDB
 
-## Fresh installation
 
-1. Extract the project folder.
-2. Create the database and tables by importing `database.sql` using phpMyAdmin, MySQL Workbench, or the MySQL command line:
+1. Main Features
 
-   ```bash
-   mysql -u root -p < database.sql
-   ```
+Student
+- Create a student account and sign in.
+- Submit and manage the project information made available to the student.
+- View the status of a submitted project and its assigned supervisor.
+- Communicate with the assigned supervisor through the project conversation area.
 
-3. Copy `.env.example` to `.env` and enter your database and administrator credentials:
+Supervisor
+- Sign in to the supervisor account.
+- View all projects assigned to that supervisor.
+- Review the students and project information associated with each assigned project.
+- Communicate with students through the relevant project conversation.
 
-   ```bash
-   # Windows Command Prompt
-   copy .env.example .env
-
-   # Windows PowerShell
-   Copy-Item .env.example .env
-   ```
-
-   Set a long, private `SESSION_SECRET`. Change `ADMIN_PASS` to a strong password. Do not share `.env`.
-
-4. Install dependencies:
-
-   ```bash
+Administrator
+- Sign in to the administration area.
+- Manage project and supervisor records.
+- Review project submissions and approve or reject them.
+- Assign or reassign supervisors to projects.
+- View project information and its approval or assignment status.
+Supervisor assignment rule: A supervisor can supervise multiple projects. Each project can have one assigned supervisor at a time. A project can remain unassigned until an administrator assigns a supervisor.
+2. Technology Used
+- Node.js – runs the application server.
+- Express.js – handles routes and HTTP requests.
+- EJS – renders dynamic pages on the server.
+- MySQL / MariaDB – stores application data.
+- HTML, CSS and JavaScript – provide the user interface and browser-side behavior.
+3. Requirements
+Install the following before running the project:
+- Node.js (a current supported LTS version).
+- npm (included with Node.js).
+- MySQL or MariaDB. XAMPP can be used to run the database locally.
+- A web browser.
+phpMyAdmin is optional; it can be used to create and import the database through a graphical interface.
+4. Installation
+- Open a terminal or command prompt in the project root folder — the folder that contains package.json.
+- Install the project dependencies:
    npm install
-   ```
+- Make sure the MySQL or MariaDB service is running.
+5. Database Setup
+- Open phpMyAdmin or your preferred MySQL client.
+- Create the database using the database name expected by the project configuration.
+- Import the supplied database.sql file into that database.
+- Check that the tables were created successfully.
+- Confirm that the database connection settings in .env match your local MySQL or MariaDB configuration.
 
-5. Start the application:
+The current project code expects the Project table to contain a nullable SupervisorEmail column that references Supervisor.SupervisorEmail. If your database reports an error such as Unknown column 'p.SupervisorEmail' in 'on clause', the database schema is older than the code. Add the column using the same data type and length as Supervisor.SupervisorEmail, then add the foreign key if it is not already present. Do not guess the column type or add a duplicate constraint.
 
-   ```bash
-   npm start
-   ```
+For example, first inspect the columns:
+SHOW COLUMNS FROM Project;
+SHOW COLUMNS FROM Supervisor;
+Before changing an existing database, make a backup and check for existing supervisor assignments and constraints.
+6. Environment Configuration
+The project uses environment configuration for local settings. In the project root:
+1. Copy .env.example to a new file named .env.
+2. Open .env and enter the values for your computer.
+3. Use the exact variable names already provided in .env.example.
+4. Make sure the database name, MySQL username, password, and host match your database setup.
+5. Keep .env private. Do not upload it to a public repository or share real passwords and secret keys.
+Example terminal commands:
 
-6. Open `http://localhost:3000` (or the port configured in `.env`).
+Windows Command Prompt
+copy .env.example .env
+PowerShell
+Copy-Item .env.example .env
+Do not replace the variable names in .env.example with different names; the application reads the names defined by the project.
 
-## Existing database upgrade
+7. Run the Application
 
-If you already have the old FYP database, **do not import the new `database.sql` over the existing tables**.
+   
+From the project root folder, run:
+npm start
+If the project does not start with that command, check the scripts section in package.json and use the start command defined there.
 
-1. Back up your current FYP database from phpMyAdmin first.
-2. Before migrating, check whether more than one old supervisor points to the same project:
+When the server starts successfully, open the local address and port shown in the terminal. Use the configured port; do not assume it is always the same on every computer.
 
-   ```sql
-   SELECT ProjectCode, COUNT(*) AS SupervisorCount
-   FROM Supervisor
-   WHERE ProjectCode IS NOT NULL
-   GROUP BY ProjectCode
-   HAVING COUNT(*) > 1;
-   ```
+To stop the server, press Ctrl + C in the terminal.
 
-   If this returns rows, decide which supervisor should remain assigned to each affected project before migration; a project can have only one supervisor in the corrected model.
-3. For the original database schema in the supplied ZIP, run `migrations/001_fix_existing_fyp_database.sql` once. It transfers existing supervisor assignments from `Supervisor.ProjectCode` into `Project.SupervisorEmail`, removes the old column and removes `Option.StudentRegNumber`.
-4. If the earlier corrected package was already installed and created an `EligibleStudent` table, run `migrations/002_remove_eligible_student_verification.sql` once. This drops that table. If the table does not exist, this migration is harmless.
-5. If the migration's unique `Department.OptionCode` constraint reports duplicates, review those rows and keep one correct department row per option before rerunning that statement. Do not delete department data without checking it.
-6. Restart the application. Students can register through the normal registration page.
+8. Typical System Workflow
 
-The `001` migration is intended for the original schema in the supplied ZIP and is a one-time migration. Do not run it against a fresh database created from the new `database.sql`. If you already ran it successfully, do not run it again; only use migration `002` if the old eligibility table exists.
+- A student creates an account and signs in.
+-  The student submits project information through the student area.
+-  The administrator reviews the submitted project.
+- The administrator approves or rejects the project. When approving, the administrator can assign a supervisor.
+- A supervisor signs in and views the projects assigned to them. One supervisor may have several assigned projects.
+- The student and supervisor communicate in the conversation for the relevant project.
+- The administrator can reassign a supervisor when required.
+- Project Structure
 
-## Student registration
+  
+The project is organized into separate application areas. The main folders and files include:
+- server.js – application entry point and server startup.
+- config/ – database connection configuration.
+- middleware/ – authentication and request middleware.
+- routes/ – route handlers for authentication, students, supervisors, and administrators.
+- views/ – EJS pages and shared page components.
+- public/ – CSS, browser-side JavaScript, and other static assets.
+- database.sql – database schema and initial database setup.
+- migrations/ – SQL changes used when updating an existing database.
+- package.json – project metadata, dependencies, and available scripts.
+- .env.example – template for local environment configuration.
+Some folders may contain additional files and subfolders.
+10. Troubleshooting
+Problem	What to check
+npm is not recognized	Install Node.js and reopen the terminal.
+Database connection failed	Confirm that MySQL/MariaDB is running and that .env contains the correct connection values.
+Unknown database	Create the database or correct the database name in .env.
+ER_BAD_FIELD_ERROR / unknown column	The database schema does not match the current application code. Back up the database and apply the required schema update.
+Foreign key constraint error	Check that the referenced column exists, has a matching data type, and is indexed as a primary or unique key. Check existing records before adding the constraint.
+Login does not work	Confirm the account exists, use the correct role/login page, and check that the database contains the expected account record.
+Page not found	Confirm the server is running and open the correct local URL and port displayed in the terminal.
 
-Student self-registration is open. The system validates required fields, email format, gender selection, password length and password confirmation. It hashes passwords and relies on the database's unique constraints to prevent duplicate registration numbers, emails and phone numbers. It does not verify a student's identity against an institutional roster and does not send email OTP codes.
 
-## Main routes
-
-- `/register` — student self-registration
-- `/login` — role-based login
-- `/student` — student's projects
-- `/student/projects/new` — submit a proposal
-- `/supervisor` — all projects assigned to the logged-in supervisor
-- `/supervisor/projects/:code` — one project and its conversation
-- `/admin` — review proposals, approve/reassign supervisors, reject projects and add supervisors
-- `/admin/supervisors` — supervisors with their project counts
-- `/admin/students` — registered students
-
-## Data relationship
-
-- One Student can submit multiple projects.
-- Each Project belongs to one Student.
-- Each Project can have zero or one Supervisor.
-- One Supervisor can be assigned to many Projects and therefore many Students.
-- Messages belong to a Project, keeping each student-supervisor conversation separate.
-
-## Testing checklist
-
-1. Register a student account using the registration form; confirm the account is created.
-2. Try to register the same registration number, email or phone again; confirm the duplicate is rejected.
-3. Log in with the newly created student account.
-4. Add one supervisor as administrator.
-5. Submit two or more projects from different student accounts.
-6. Approve both projects and select the same supervisor.
-7. Log in as that supervisor; confirm all assigned projects appear.
-8. Open each project and send messages; confirm conversations stay separate.
-9. Reject one project; confirm it disappears from the supervisor's project list and `Project.SupervisorEmail` becomes `NULL`.
-10. Reassign an approved project to another supervisor; confirm the new supervisor sees it and the previous supervisor no longer does.
-
-## Operational notes
-
-- `.env` contains secrets and is excluded from the supplied ZIP. Create it from `.env.example`.
-- Dependencies are listed in `package.json` and `package-lock.json`; run `npm install` to restore or update them when needed.
-- Express's default in-memory session store is suitable for local coursework demonstrations only. Use a persistent session store for production deployment.
-- Use HTTPS and a secure production session secret when deploying outside localhost.
+When troubleshooting, read the first database or application error in the terminal. Later stack-trace lines often show where the error passed through the application, rather than the original cause.
+11. Security and Data Protection
+- Use strong passwords for administrator and supervisor accounts.
+- Keep database credentials and secret keys in .env and do not share them publicly.
+- Do not expose the database directly to the public internet.
+- Back up the database before importing SQL files or changing table structures.
+- Use the application's role-based access: students, supervisors, and administrators should only use the functions intended for their roles.
+- Do not commit .env or real credentials to source control.
+12. Notes
+- This application uses normal student account registration. 
+- The database schema must match the application code. When moving the project to another computer, install dependencies, configure .env, and prepare the database before starting the server.
+- Running npm install recreates the required dependencies from package.json and package-lock.json.
